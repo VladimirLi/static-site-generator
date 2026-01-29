@@ -18,5 +18,5 @@ def text_node_to_html_node(text_node: TextNode):
     if text_type == TextType.LINK:
         return LeafNode("a", text, {"href": url})
     if text_type == TextType.IMAGE:
-        return LeafNode("img", None, {"src": url, "alt": text})
+        return LeafNode("img", "", {"src": url, "alt": text})
     raise ValueError(f"Text type {text_type} is not supported")

@@ -1,6 +1,6 @@
 import unittest
 
-from extractors import extract_markdown_images, extract_markdown_links
+from extractors import extract_markdown_images, extract_markdown_links, extract_title
 
 
 class TestExtractMarkdownImages(unittest.TestCase):
@@ -55,3 +55,14 @@ class TestExtractMarkdownLinks(unittest.TestCase):
                 ("obi wan", "https://i.imgur.com/fJRm4Vk.jpeg"),
             ],
         )
+
+
+class TestExtractTitle(unittest.TestCase):
+    def test_with_title(self):
+        title = extract_title("""# Hello world
+
+This is a test""")
+        self.assertEqual(title, "Hello world")
+
+    def test_no_title(self):
+        self.assertRaises(Exception, lambda: extract_title("Hello world"))

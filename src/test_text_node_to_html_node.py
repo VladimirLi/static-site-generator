@@ -48,7 +48,7 @@ class TestTextNodeToHtmlNode(unittest.TestCase):
         node = TextNode(text, TextType.IMAGE, url)
         html_node = text_node_to_html_node(node)
         self.assertEqual(html_node.tag, "img")
-        self.assertEqual(html_node.value, None)
+        self.assertEqual(html_node.value, "")
         self.assertEqual(html_node.props, {"src": url, "alt": text})
 
     def test_other(self):
