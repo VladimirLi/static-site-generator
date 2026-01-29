@@ -1,9 +1,9 @@
+from copy_to_public import copy_to_public
 from textnode import TextNode, TextType
 
 
 def main():
-    node = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev)")
-    print(node)
+    copy_to_public()
 
 
 main()
