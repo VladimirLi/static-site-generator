@@ -2,17 +2,16 @@ import os
 import shutil
 
 SRC = "static"
-DST = "public"
 
 
-def copy_to_public():
+def copy_to(dst):
     cwd = os.getcwd()
     src_dir = os.path.join(cwd, SRC)
-    dst_dir = os.path.join(cwd, DST)
+    dst_dir = os.path.join(cwd, dst)
 
-    print(f"Removing the public directory at {dst_dir}")
+    print(f"Removing the directory at {dst_dir}")
     shutil.rmtree(dst_dir)
-    print("Re-creating new public dir")
+    print("Re-creating new dir")
     os.mkdir(dst_dir)
     recursive_copy(src_dir, dst_dir)
 
